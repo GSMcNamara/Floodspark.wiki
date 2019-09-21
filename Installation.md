@@ -56,6 +56,7 @@ docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floods
 docker pull floodspark/resty:v[x]
 docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v[x]
 docker run -d --network=backend -p 80:80 -p 443:443 -it --name resty floodspark/resty:v[x] openresty -g "daemon off;"
+
 ---
 
 #check status of all containers
