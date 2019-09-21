@@ -1,17 +1,17 @@
-Make CentOS 7 VM with ~4CPU 8GB RAM  
+Tested on CentOS 7 VM with ~4CPU 8GB RAM  
 e.g.  
-Linode 8GB
-$40/mo ($0.06/hr)
-4 CPU, 160GB Storage, 8GB RAM
-
-----
-
-[boot VM]
-
-yum install docker
-
-#enable start on boot
-systemctl enable docker
+Linode 8GB  
+$40/mo ($0.06/hr)  
+4 CPU, 160GB Storage, 8GB RAM  
+  
+----  
+  
+[boot VM]  
+  
+yum install docker  
+  
+#enable start on boot  
+systemctl enable docker  
 
 #replace [x] with latest number
 docker pull floodspark/elk:v[x]
@@ -56,7 +56,6 @@ docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floods
 docker pull floodspark/resty:v[x]
 docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v[x]
 docker run -d --network=backend -p 80:80 -p 443:443 -it --name resty floodspark/resty:v[x] openresty -g "daemon off;"
-
 ---
 
 #check status of all containers
