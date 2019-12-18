@@ -55,13 +55,13 @@ docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/rest
 #replace [x] with latest number in hub.docker.com repository:  
 docker pull floodspark/redis:v[x]  
 
-#elk password setup. Use qE*7Pj43Or for default password.
+#elk password setup. Use qE*7Pj43Or for default password.  
 /opt/elasticsearch/bin/elasticsearch-setup-passwords interactive
 
-#create logstash_internal user via web UI with default password of qE*7Pj43Or, logging in as elastic user:
+#create logstash_internal user via web UI with default password of qE*7Pj43Or, logging in as elastic user:  
 follow this: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
 
-#replace [x] with latest number in hub.docker.com repository: 
+#replace [x] with latest number in hub.docker.com repository:  
 docker run -d --name redis --network=backend floodspark/redis:v[x]
 
 ---
