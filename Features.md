@@ -6,6 +6,8 @@ Right now Floodspark can detect and block:
 
 Once detected, the offending IP will be blacklisted for 60 minutes.
 
+Floodspark's ELK serves two purposes: it is an analyst dashboard supporting search and visualizations, and it itself is monitored by Floodspark, serving as a data source / sensor.
+
 ***
 
 Here are future features: https://github.com/GSMcNamara/Floodspark/issues
