@@ -52,8 +52,8 @@ docker pull floodspark/resty:v[x]
 #replace [x] with latest number in hub.docker.com repository:  
 docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v[x]  
 
-#replace [x] with latest number in hub.docker.com repository: 
-docker pull floodspark/redis:v[x]
+#replace [x] with latest number in hub.docker.com repository:  
+docker pull floodspark/redis:v[x]  
 
 #elk password setup. Use qE*7Pj43Or for default password.
 /opt/elasticsearch/bin/elasticsearch-setup-passwords interactive
