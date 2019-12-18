@@ -10,10 +10,10 @@ Linode 8GB
 yum install docker  
  
 #enable start on boot  
-systemctl enable docker
+systemctl enable docker  
 #later, if needed to start docker:  
-#systemctl start docker
-
+#systemctl start docker  
+  
 #replace [x] with latest number in hub.docker.com repository:  
 docker pull floodspark/elk:v[x]  
  
