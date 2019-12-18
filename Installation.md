@@ -87,18 +87,18 @@ docker exec -it [container name] /bin/bash
 #get command used to start container  
 docker inspect -f "{{.Name}} {{.Config.Cmd}}" $(docker ps -a -q)  
 
-#list all images
-docker images
+#list all images  
+docker images  
 
-#archive elastic data
+#archive elastic data  
 docker run --rm --volumes-from elk -v $(pwd):/backup ubuntu tar cvf /backup/backup.tar /var/lib/elasticsearch
 
-#unpack into volume
+#unpack into volume  
 docker run --rm --volumes-from elk -v $(pwd):/backup ubuntu bash -c "cd /var/lib/elasticsearch && tar xvf /backup/backup.tar --strip 1"
 
-#run the redis-cli
-docker run -it --network backend --rm redis redis-cli -h redis
-#list all existing ip addresses in blacklist:
-KEYS *
-#delete all ip addresses from blacklist:
+#run the redis-cli  
+docker run -it --network backend --rm redis redis-cli -h redis  
+#list all existing ip addresses in blacklist:  
+KEYS *  
+#delete all ip addresses from blacklist:  
 FLUSHALL
