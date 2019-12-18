@@ -28,8 +28,8 @@ add: vm.max_map_count=262144
  
 sysctl -p  
  
-#This takes a while to boot and may cause errors with subsequent p0f and/or filebeat boots due to inability to connect to ports
-#replace [x] with latest number in hub.docker.com repository: 
+#This takes a while to boot and may cause errors with subsequent p0f and/or filebeat boots due to inability to connect to ports  
+#replace [x] with latest number in hub.docker.com repository:  
 docker run -e ES_CONNECT_RETRY=300 -d --name elk --network=backend floodspark/elk:v[x]  
  
 #replace [x] with latest number in hub.docker.com repository:  
