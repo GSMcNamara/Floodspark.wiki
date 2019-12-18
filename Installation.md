@@ -46,10 +46,10 @@ docker pull floodspark/filebeat:v[x]
 #replace [x] with latest number in hub.docker.com repository:  
 docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floodspark/filebeat:v[x] filebeat  
 
-#replace [x] with latest number in hub.docker.com repository: 
+#replace [x] with latest number in hub.docker.com repository:  
 docker pull floodspark/resty:v[x]  
-#running below may fail if elk (upstream) container is not running
-#replace [x] with latest number in hub.docker.com repository: 
+#running below may fail if elk (upstream) container is not running  
+#replace [x] with latest number in hub.docker.com repository:  
 docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v[x]  
 
 #replace [x] with latest number in hub.docker.com repository: 
