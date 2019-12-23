@@ -81,6 +81,7 @@ proxy_pass http://elk:5601/;
 #then issue the following to reload the config:  
 nginx -s reload
 
+----  
 
 --- helpful commands ---
  
