@@ -74,7 +74,11 @@ Click Update Source
 Go to /app/kibana#/management/kibana/objects?_g=()
 Import the [link here from github] JSON
 
-#TODO: optional, to create dashboard-only user (only view permission)
+#TODO: optional, to create dashboard-only user (only view permission)  
+  
+#to proxy your real website, change the following line in /etc/nginx/conf.d/default.conf:
+proxy_pass http://elk:5601/;
+
 
 --- helpful commands ---
  
