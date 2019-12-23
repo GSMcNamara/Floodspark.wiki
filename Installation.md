@@ -77,7 +77,9 @@ Import the [link here from github] JSON
 #TODO: optional, to create dashboard-only user (only view permission)  
   
 #to proxy your real website, change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
-proxy_pass http://elk:5601/;
+proxy_pass http://elk:5601/;  
+#then issue the following to reload the config:  
+nginx -s reload
 
 
 --- helpful commands ---
