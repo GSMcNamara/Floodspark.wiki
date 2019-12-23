@@ -78,6 +78,8 @@ Import the [link here from github] JSON
   
 #to proxy your real website, change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
 proxy_pass http://elk:5601/;  
+#and this line to your domain:  
+proxy_set_header Host [your domain here];  
 #then issue the following to reload the config:  
 nginx -s reload
 
