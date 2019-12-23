@@ -76,7 +76,7 @@ Import the [link here from github] JSON
 
 #TODO: optional, to create dashboard-only user (only view permission)  
   
-#to proxy your real website, change the following line in /etc/nginx/conf.d/default.conf:
+#to proxy your real website, change the following line in /etc/nginx/conf.d/default.conf:  
 proxy_pass http://elk:5601/;
 
 
