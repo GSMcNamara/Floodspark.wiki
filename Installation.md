@@ -66,13 +66,13 @@ docker run -d --name redis --network=backend floodspark/redis:v[x]
 
 ---
 
-#TODO: optional, to import dashboard:
-go to http://localhost/app/infra#/logs?_g=()
-click Change source configuration
-set Logindices to *
-Click Update Source
-Go to /app/kibana#/management/kibana/objects?_g=()
-Import the [link here from github] JSON
+#Optional, to import the demo dashboard:  
+go to http://localhost/app/infra#/logs?_g=()  
+click Change source configuration  
+set Logindices to *  
+Click Update Source  
+Go to /app/kibana#/management/kibana/objects?_g=()  
+Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson  
 
 #TODO: optional, to create dashboard-only user (only view permission)  
   
