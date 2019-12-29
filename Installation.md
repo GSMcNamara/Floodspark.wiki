@@ -65,13 +65,13 @@ docker exec -it elk /bin/bash
 ## Optional steps
 
 ### To import the demo dashboard  
-go to http://localhost/app/infra#/logs?_g=()  
+go to http://[your ip address]/app/infra#/logs?_g=()  
 click Change source configuration  
-set Logindices to *  
+set Log indices to *  
 Click Update Source  
 Go to /app/kibana#/management/kibana/objects?_g=()  
-Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson  
-
+Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson or https://raw.githubusercontent.com/GSMcNamara/Floodspark/master/demo/export.ndjson. You may need to remove the ".txt" extension from the downloaded file's name.  
+  
 ### To create dashboard-only user with only the view permission, e.g. demo.floodspark.com  
 Go to Management > Security > Roles. Create a role with name "demo_dashboard_read". Under Index privileges add the underlying indices that you want this user to be able to view through the dashboard. Add read to Privileges.  
 Go to Management > Security > Users > Create user and create the username "dashboard_only", set a password you will remember, and add "kibana_dashboard_only_user" and "demo_dashboard_read" to Roles.  
