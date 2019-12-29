@@ -60,7 +60,7 @@ docker run -d --name redis --network=backend floodspark/redis:v2
 
 ## Optional steps
 
-### To import the demo dashboard:  
+### To import the demo dashboard  
 go to http://localhost/app/infra#/logs?_g=()  
 click Change source configuration  
 set Logindices to *  
