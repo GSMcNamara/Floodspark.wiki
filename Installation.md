@@ -48,6 +48,7 @@ docker pull floodspark/redis:v2
 docker run -d --name redis --network=backend floodspark/redis:v2  
 
 #ELK passwords setup. Remember these passwords!  
+docker exec -it elk /bin/bash  
 /opt/elasticsearch/bin/elasticsearch-setup-passwords interactive
 
 #Next we configure Logstash to use basic authentication  
