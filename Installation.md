@@ -11,9 +11,10 @@ yum install docker
  
 #enable start on boot  
 systemctl enable docker  
-#later, if needed to start docker  
-#systemctl start docker  
+#to start docker  
+systemctl start docker  
   
+#this may take a few minutes  
 docker pull floodspark/elk:v26  
   
 docker network create -d bridge backend  
