@@ -1,9 +1,9 @@
-Tested on CentOS 7 VM with ~4CPU 8GB RAM  
-e.g.  
-Linode 8GB  
-4 CPU, 160GB Storage, 8GB RAM  
+_Tested on CentOS 7 VM with ~4CPU 8GB RAM  _
+_e.g.  _
+_Linode 8GB  _
+_4 CPU, 160GB Storage, 8GB RAM _ 
  
-----  
+# Installation instructions  
  
 [boot VM]  
  
@@ -15,7 +15,7 @@ systemctl enable docker
 #systemctl start docker  
   
 docker pull floodspark/elk:v26  
- 
+  
 docker network create -d bridge backend  
  
 #needed by elastic  
@@ -58,9 +58,9 @@ docker run -d --name redis --network=backend floodspark/redis:v2
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
 
 
----
+## Optional steps
 
-#Optional, to import the demo dashboard:  
+### To import the demo dashboard:  
 go to http://localhost/app/infra#/logs?_g=()  
 click Change source configuration  
 set Logindices to *  
@@ -68,17 +68,18 @@ Click Update Source
 Go to /app/kibana#/management/kibana/objects?_g=()  
 Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson  
 
-#TODO: Optional, to create dashboard-only user with only the view permission, e.g. demo.floodspark.com  
+### TODO: To create dashboard-only user with only the view permission, e.g. demo.floodspark.com  
 ...  
   
-#To proxy your real website, change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
+### To proxy your real website 
+#change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
 proxy_pass http://elk:5601/;  
 #update the domain value in this line:  
 proxy_set_header Host [your domain here];  
 #reload the config:  
 nginx -s reload
 
---- helpful commands ---
+## Helpful commands  
   
 ### ...for Docker
 #check status of all containers  
