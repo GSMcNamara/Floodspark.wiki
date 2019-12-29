@@ -14,18 +14,16 @@ systemctl enable docker
 #later, if needed to start docker:  
 #systemctl start docker  
   
-#replace [x] with latest number in hub.docker.com repository:  
-docker pull floodspark/elk:v[x]  
+docker pull floodspark/elk:v26  
  
 docker network create -d bridge backend  
  
 #needed by elastic  
 nano /etc/sysctl.conf  
- 
 add: vm.max_map_count=262144  
- 
 [save change]  
- 
+  
+#refresh with the new configuration:
 sysctl -p  
  
 #This takes a while to boot and may cause errors with subsequent p0f and/or filebeat boots due to inability to connect to ports  
