@@ -98,8 +98,15 @@ proxy_pass http://elk:5601/;
 #update the domain value in this line:  
 proxy_set_header Host [your domain here];  
 #reload the config:  
-nginx -s reload
-
+nginx -s reload  
+  
+### To generate data  
+#Pause Redis to avoid blacklisting yourself  
+docker stop redis  
+#Wget, cURL, visit in Chrome Incognito mode, and/or Tor browser, etc to generate data  
+Resume redis when you're ready to start blocking people again  
+docker start redis
+  
 ## Helpful commands  
   
 ### ...for Docker
