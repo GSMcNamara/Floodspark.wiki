@@ -21,7 +21,8 @@ docker network create -d bridge backend
  
 #needed by elastic  
 nano /etc/sysctl.conf  
-add: vm.max_map_count=262144  
+#add the following line  
+vm.max_map_count=262144  
 [save change]  
   
 #refresh with the new configuration  
