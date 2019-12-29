@@ -68,9 +68,13 @@ Click Update Source
 Go to /app/kibana#/management/kibana/objects?_g=()  
 Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson  
 
-### TODO: To create dashboard-only user with only the view permission, e.g. demo.floodspark.com  
+### To create dashboard-only user with only the view permission, e.g. demo.floodspark.com  
 Go to Management > Security > Roles. Create a role with name "demo_dashboard_read". Under Index privileges add the underlying indices that you want this user to be able to view through the dashboard. Add read to Privileges.  
 Go to Management > Security > Users > Create user and create the username "dashboard_only", set a password you will remember, and add "kibana_dashboard_only_user" and "demo_dashboard_read" to Roles.  
+User this account to demo your fancy dashboard(s)
+
+### To make the dashboard demo experience really slick  
+#You can have resty/nginx authenticate automatically and load the dashboard URL directly, so it is all that user sees. HOWEVER, the downside is that you cannot log into Kibana using any other account (e.g. elastic) when accessed through the modified resty/nginx instance.  
   
 ### To proxy your real website 
 #change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
