@@ -1,7 +1,7 @@
-_Tested on CentOS 7 VM with ~4CPU 8GB RAM  _
-_e.g.  _
-_Linode 8GB  _
-_4 CPU, 160GB Storage, 8GB RAM _ 
+Tested on CentOS 7 VM with ~4CPU 8GB RAM  
+e.g.  
+Linode 8GB  
+4 CPU, 160GB Storage, 8GB RAM  
  
 # Installation instructions  
  
