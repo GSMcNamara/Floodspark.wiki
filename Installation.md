@@ -74,11 +74,13 @@ Go to Management > Security > Users > Create user and create the username "dashb
 User this account to demo your fancy dashboard(s)
 
 ### To make the dashboard demo experience really slick  
-#You can have resty/nginx authenticate automatically and load the dashboard URL directly, so it is all that user sees. HOWEVER, the downside is that you cannot log into Kibana using any other account (e.g. elastic) when accessed through the modified resty/nginx instance.  
+#You can have resty/nginx authenticate automatically and load the dashboard URL directly, so it is all that user sees.   #HOWEVER, the downside is that you cannot log into Kibana using any other account (e.g. elastic) when accessed through the modified resty/nginx instance.  
 docker exec -it resty /bin/bash  
 modify /etc/nginx/conf.d/default.conf #(nano is installed)  
 within the "location /" block, e.g. under "proxy_set_header Host $http_host;" add "proxy_set_header Authorization "Basic ZGFzaGJvYXJkX29ubHk6cUUqN1BqNDNPcg==";" where "ZGFzaGJvYXJkX29ubHk6cUUqN1BqNDNPcg==" is the base64 encoded value for the dashboard_only:password combination. You must replace this with the base64 encoded value for dashboard_only:[the password you set]  
-...  
+#to block people from changing the password of the dashboard_only user, update the following nginx line with "dashboard_only" instead of "floodspark":  
+location /api/security/v1/users/floodspark/password {  
+#TODO: to have kibana load a specific dashboard directly  
 save changes.  
 #run the following to test nginx config before restarting nginx  
 nginx -t  
