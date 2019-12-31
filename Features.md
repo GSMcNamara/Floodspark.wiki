@@ -4,7 +4,7 @@ Right now Floodspark can detect and block:
 - cURL in its default configuration
 - Wget in its default configuration
 
-Once detected, the offending IP will be blacklisted for 60 minutes.
+Once detected, the offending IP will be blacklisted for 10 minutes.
 
 Floodspark's ELK serves two purposes: it is an analyst dashboard supporting search and visualizations, and it itself is monitored by Floodspark, serving as a data source / sensor.
 
