@@ -100,6 +100,10 @@ proxy_set_header Host [your domain here];
 #reload the config:  
 nginx -s reload  
   
+### To install your own SSL certificate  
+#This should not differ from a standard installation in NGINX  
+#Installation takes place in the resty docker container
+    
 ### To generate data  
 #pause Redis to avoid blacklisting yourself  
 docker stop redis  
