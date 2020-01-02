@@ -1,6 +1,7 @@
 Right now Floodspark can detect and block:
 - Tor browser, with minor delay
 - Chrome Incognito, with minor delay, over HTTPS
+- Firefox Private Browsing
 - cURL in its default configuration
 - Wget in its default configuration
 
