@@ -70,7 +70,7 @@ git clone https://github.com/GSMcNamara/Floodspark.git
 modify both references to "floodspark.com" in Floodspark/docker/tanner/snare/Dockerfile to the domain you wish to emulate  
 cd ..  
 docker-compose build  
-docker-compose up
+docker-compose up  
 #next we change resty/nginx's routing mode from block to honeypot  
 docker exec -it resty /bin/bash  
 nano /etc/nginx/conf.d/default.conf  
