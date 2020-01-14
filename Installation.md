@@ -121,7 +121,7 @@ docker ps -a
 docker exec -it [container name] /bin/bash  
  
 #get command used to start container  
-docker inspect -f "{{.Name}} {{.Config.Cmd}}" $(docker ps -a -q) [container name]  
+docker inspect -f "{{.Name}} {{.Config.Cmd}}" $(docker ps -a -q)  
 
 #list all images  
 docker images  
