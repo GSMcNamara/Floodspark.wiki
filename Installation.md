@@ -118,8 +118,15 @@ nginx -s reload
   
 ### To install your own SSL certificate  
 #This should not differ from a standard installation in NGINX  
-#Installation takes place in the resty docker container
-    
+#Installation takes place in the resty docker container  
+#Steps might be similar to:  
+docker cp private.key resty:/etc/ssl/private/  
+docker cp ssl-bundle.crt resty:/etc/ssl/certs/  
+docker cp default.conf resty:/etc/nginx/conf.d/  
+docker exec -it resty /bin/bash  
+nginx -t  
+nginx -s reload  
+  
 ### To generate data  
 #pause Redis to avoid blacklisting yourself  
 docker stop redis  
