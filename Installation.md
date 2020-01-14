@@ -75,7 +75,7 @@ docker-compose up
 docker exec -it resty /bin/bash  
 nano /etc/nginx/conf.d/default.conf  
 change 'set $mode "block";'  to 'set $mode "honeypot";'  
-save changes 
+save changes  
 nginx -t  
 #if above test passes, then:  
 nginx -s reload  
