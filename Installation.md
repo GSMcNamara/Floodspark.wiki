@@ -65,8 +65,8 @@ docker exec -it elk /bin/bash
 ## Optional steps  
   
 ### To enable honeypot mode  
-create/move into a directory you will use for a git repo
-git clone https://github.com/GSMcNamara/Floodspark.git
+create/move into a directory you will use for a git repo  
+git clone https://github.com/GSMcNamara/Floodspark.git  
 modify both references to "floodspark.com" in Floodspark/docker/tanner/snare/Dockerfile to the domain you wish to emulate  
 cd ..  
 docker-compose build  
