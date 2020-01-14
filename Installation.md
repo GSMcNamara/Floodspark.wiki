@@ -62,7 +62,23 @@ docker exec -it elk /bin/bash
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
 
 
-## Optional steps
+## Optional steps  
+  
+### To enable honeypot mode  
+create/move into a directory you will use for a git repo
+git clone https://github.com/GSMcNamara/Floodspark.git
+modify both references to "floodspark.com" in Floodspark/docker/tanner/snare/Dockerfile to the domain you wish to emulate  
+cd ..  
+docker-compose build  
+docker-compose up
+#next we change resty/nginx's routing mode from block to honeypot  
+docker exec -it resty /bin/bash  
+nano /etc/nginx/conf.d/default.conf  
+change 'set $mode "block";'  to 'set $mode "honeypot";'  
+save changes 
+nginx -t  
+#if above test passes, then:  
+nginx -s reload  
 
 ### To import the demo dashboard  
 go to http://[your ip address]/app/infra#/logs?_g=()  
