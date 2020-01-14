@@ -122,7 +122,6 @@ nginx -s reload
 #Steps might be similar to:  
 docker cp private.key resty:/etc/ssl/private/  
 docker cp ssl-bundle.crt resty:/etc/ssl/certs/  
-docker cp default.conf resty:/etc/nginx/conf.d/  
 docker exec -it resty /bin/bash  
 nginx -t  
 nginx -s reload  
