@@ -40,9 +40,9 @@ docker run --network=host --name p0f -u root -v /var/tmp/p0f:/tmp/p0f:z -d flood
 docker pull floodspark/filebeat:v6  
 docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floodspark/filebeat:v6 filebeat  
   
-docker pull floodspark/resty:v27  
+docker pull floodspark/resty:v30  
 #running below may fail if ELK (upstream) container is not running or fully booted  
-docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v27  
+docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v30  
   
 docker pull floodspark/redis:v2  
 docker run -d --name redis --network=backend floodspark/redis:v2  
