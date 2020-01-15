@@ -127,11 +127,11 @@ docker cp ssl-bundle.crt resty:/etc/ssl/certs/
 docker exec -it resty /bin/bash  
 nano /etc/nginx/conf.d/default.conf  
 #comment out the existing SSL cert information, resulting in something like:  
-> ssl_certificate /etc/ssl/certs/ssl-bundle.crt;  
-> ssl_certificate_key /etc/ssl/private/private.key;  
-> #    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;  
-> #    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;  
-> #    ssl_dhparam /etc/ssl/certs/dhparam.pem;  
+ ssl_certificate /etc/ssl/certs/ssl-bundle.crt;  
+ ssl_certificate_key /etc/ssl/private/private.key;  
+\#    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;  
+\#    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;  
+\#    ssl_dhparam /etc/ssl/certs/dhparam.pem;  
 nginx -t  
 nginx -s reload  
   
