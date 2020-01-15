@@ -132,6 +132,7 @@ nano /etc/nginx/conf.d/default.conf
 \#    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;  
 \#    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;  
 \#    ssl_dhparam /etc/ssl/certs/dhparam.pem;  
+save.  
 nginx -t  
 nginx -s reload  
   
