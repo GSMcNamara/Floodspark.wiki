@@ -1,7 +1,5 @@
 Tested on CentOS 7 VM with ~4CPU 8GB RAM  
-e.g.  
-Linode 8GB  
-4 CPU, 160GB Storage, 8GB RAM  
+e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM  
  
 # Let's get to it  
  
