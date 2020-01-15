@@ -119,12 +119,19 @@ proxy_set_header Host [your domain here];
 nginx -s reload  
   
 ### To install your own SSL certificate  
-#This should not differ from a standard installation in NGINX  
+#This should not really differ from a standard installation in NGINX  
 #Installation takes place in the resty docker container  
 #Steps might be similar to:  
 docker cp private.key resty:/etc/ssl/private/  
 docker cp ssl-bundle.crt resty:/etc/ssl/certs/  
 docker exec -it resty /bin/bash  
+nano /etc/nginx/conf.d/default.conf  
+#comment out the existing SSL cert information, resulting in something like:  
+ssl_certificate /etc/ssl/certs/ssl-bundle.crt;  
+ssl_certificate_key /etc/ssl/private/private.key;  
+#    ssl_certificate /etc/ssl/certs/nginx-selfsigned.crt;  
+#    ssl_certificate_key /etc/ssl/private/nginx-selfsigned.key;  
+#    ssl_dhparam /etc/ssl/certs/dhparam.pem;  
 nginx -t  
 nginx -s reload  
   
