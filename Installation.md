@@ -81,7 +81,19 @@ save changes
 nginx -t  
 #if above test passes, then:  
 nginx -s reload  
-
+  
+Now, the snare server may serve a 500 error because Tanner has a failure. Within the /tmp/tanner/tanner.err file in the tanner Docker container you may see an error message such as "PermissionError: [Errno 13] Permission denied: '/var/log/tanner/tanner_report.json'"  
+  
+If so, you may have to do this bad workaround:  
+setenforce 0  
+docker exec -it -u 0 tanner /bin/sh  
+touch /var/log/tanner/tanner_report.json  
+chmod 777 /var/log/tanner/tanner_report.json  
+exit container  
+  
+Hopefully this is soon fixed: https://github.com/dtag-dev-sec/tpotce/issues/517  
+  
+  
 ### To import the demo dashboard  
 go to http://[your ip address]/app/infra#/logs?_g=()  
 click Change source configuration  
