@@ -13,7 +13,7 @@ Right now Floodspark Counterespionage Firewall (CEF) can...
 The offending IP will be blacklisted for 10 minutes.
 
 ### Honeypot mode
-The offending IP will be seamlessly redirected to a honeypot version of your real website.
+The offending IP will be invisibly redirected to a honeypot version of your real website.
 
 ## Record
 In either Blocking or Honeypot mode intelligence continues to be collected in the background.
