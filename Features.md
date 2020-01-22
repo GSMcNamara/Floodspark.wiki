@@ -1,4 +1,4 @@
-Right now Floodspark can detect and block or honeypot:
+Right now Floodspark can detect, and block or honeypot:
 - Tor browser, with minor delay
 - Chrome Incognito, with minor delay, over HTTPS
 - Firefox Private Browsing
