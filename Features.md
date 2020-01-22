@@ -19,7 +19,7 @@ The offending IP will be invisibly redirected to a honeypot version of your real
 In either Blocking or Honeypot mode intelligence continues to be collected in the background.
 
 ## Search and Visualize
-Floodspark's ELK Docker container serves two purposes: it serves the Kibana-based Analyst Dashboard that supports search and visualizations, and it can itself be monitored by Floodspark to serve as another data source / sensor.
+CEF's ELK Docker container serves two purposes: it serves the Kibana-based Analyst Dashboard that supports search and visualizations, and it can itself be monitored by CEF to serve as another data source / sensor.
 
 ***
 
