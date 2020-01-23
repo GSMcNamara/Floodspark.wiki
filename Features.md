@@ -23,4 +23,4 @@ CEF's ELK Docker container serves two purposes: it serves the Kibana-based Analy
 
 ***
 
-Future features: https://github.com/GSMcNamara/Floodspark/issues
+[Future features](https://github.com/GSMcNamara/Floodspark/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
