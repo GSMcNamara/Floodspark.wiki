@@ -7,6 +7,7 @@ Right now Floodspark Counterespionage Firewall (CEF) can...
 * Chrome-Selenium in its default configuration
 * cURL in its default configuration
 * Wget in its default configuration
+* Fake Googlebot
 
 ## Act
 ### Blocking mode
