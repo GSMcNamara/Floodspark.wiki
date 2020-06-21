@@ -29,11 +29,11 @@ sysctl -p
 #ELK takes a while (i.e. minutes) to boot and may cause errors with subsequent p0f and/or filebeat boots if they cannot connect to the ELK ports they need  
 docker run -e ES_CONNECT_RETRY=300 -d --name elk --network=backend floodspark/elk:v26  
  
-docker pull floodspark/p0f:v2  
-mkdir /var/tmp/p0f  
- 
+docker pull floodspark/p0f:v2   
+cd Floodspark/docker/p0f/
+  
 #replace the -i flag value with your listening interface's name  
-docker run --network=host --name p0f -u root -v /var/tmp/p0f:/tmp/p0f:z -d floodspark/p0f:v2 /opt/p0f/p0f -i [interface here] -o /tmp/p0f/p0f.log  
+docker run --network=host --name p0f -u root -v ./:/tmp/p0f:z -d floodspark/p0f:v2 /opt/p0f/p0f -i [interface here] -o /tmp/p0f/p0f.log  
  
 docker pull floodspark/filebeat:v6  
 docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floodspark/filebeat:v6 filebeat  
