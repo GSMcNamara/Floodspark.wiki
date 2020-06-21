@@ -33,10 +33,10 @@ docker pull floodspark/p0f:v2
 cd Floodspark/docker/p0f/
   
 #replace the -i flag value with your listening interface's name  
-docker run --network=host --name p0f -u root -v ./:/tmp/p0f:z -d floodspark/p0f:v2 /opt/p0f/p0f -i [interface here] -o /tmp/p0f/p0f.log  
+docker run --network=host --name p0f -u root -v $(pwd):/tmp/p0f:z -d floodspark/p0f:v2 /opt/p0f/p0f -i [interface here] -o /tmp/p0f/p0f.log  
  
 docker pull floodspark/filebeat:v6  
-docker run -d --name=filebeat --network=backend -v /var/tmp/p0f:/tmp/p0f/ floodspark/filebeat:v6 filebeat  
+docker run -d --name=filebeat --network=backend -v [absolute_path_to_p0f_log_dir_from_previous_step]:/tmp/p0f/ floodspark/filebeat:v6 filebeat  
   
 docker pull floodspark/resty:v37  
 #running below may fail if ELK (upstream) container is not running or fully booted  
@@ -50,7 +50,7 @@ docker exec -it elk /bin/bash
 /opt/elasticsearch/bin/elasticsearch-setup-passwords interactive
 
 #Next we configure Logstash to use basic authentication  
-#Log into the Kibana Web UI using the elastic user over the HTTP or HTTPS port plus your VM's IP address 
+#Log into the Kibana Web UI using the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
 1. Use the the Management > Roles UI in Kibana to create a logstash_writer role.  
 1. For Cluster privileges, add manage_index_templates and monitor.  
 1. For Indices' value, use *. For its Privileges value add write, create, delete, and create_index. Save.  
