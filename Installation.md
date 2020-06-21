@@ -58,7 +58,9 @@ docker exec -it elk /bin/bash
 1. Configure Logstash to authenticate as the **logstash_internal** user you just created. Using the password you set, within the ELK docker container (using a command such as "docker exec -it elk /bin/bash" to get a terminal) update the /etc/logstash/conf.d/30-output.conf file's "password => "qE*7Pj43Or"" value.  
   
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
-
+  
+An index should be created automatically after the first violation takes place. 
+  
 
 ## Optional steps  
   
