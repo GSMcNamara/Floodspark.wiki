@@ -53,7 +53,7 @@ docker exec -it elk /bin/bash
 #Log into the Kibana Web UI using the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
 1. Use the the Management > Roles UI in Kibana to create a **logstash_writer** role.  
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
-1. For Indices' value, use *****. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
+1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
 1. Create a **logstash_internal** user and assign it the **logstash_writer** role. You can create users from the Management > Users UI in Kibana.  
 1. Configure Logstash to authenticate as the **logstash_internal** user you just created. Using the password you set, within the ELK docker container (using a command such as "docker exec -it elk /bin/bash" to get a terminal) update the /etc/logstash/conf.d/30-output.conf file's "password => "qE*7Pj43Or"" value.  
   
