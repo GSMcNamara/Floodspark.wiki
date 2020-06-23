@@ -32,7 +32,7 @@ docker-compose up
 1. Use the the Management > Roles UI in Kibana to create a **logstash_writer** role.  
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
 1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
-1. Create a **logstash_internal** user and assign it the **logstash_writer** role. You can create users from the Management > Users UI in Kibana.  
+1. Create a **logstash_internal** user with the password **qE*7Pj43Or** and assign the user the **logstash_writer** role. 
   
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
   
