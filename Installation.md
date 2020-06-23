@@ -28,7 +28,7 @@ docker-compose up
 (in a new terminal tab:) docker exec -it elk sh -c "/password-setup.exp"
  
 #Next we configure Logstash to use basic authentication  
-#Log into the Kibana Web UI using your browser and the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
+#Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over the HTTP or HTTPS port plus & your VM's IP address 
 1. Use the the Management > Roles UI in Kibana to create a **logstash_writer** role.  
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
 1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
