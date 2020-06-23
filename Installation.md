@@ -10,7 +10,7 @@ systemctl enable docker
 systemctl start docker  
   
 #needed by elastic  
-nano /etc/sysctl.conf  
+sudo nano /etc/sysctl.conf  
 #add the following line  
 vm.max_map_count=262144  
 [save change]  
