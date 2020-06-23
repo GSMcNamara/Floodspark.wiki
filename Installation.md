@@ -7,9 +7,9 @@ sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-
 sudo chmod +x /usr/local/bin/docker-compose  
 
 #enable start on boot  
-systemctl enable docker  
+sudo systemctl enable docker  
 #to start docker  
-systemctl start docker  
+sudo systemctl start docker  
   
 #needed by elastic  
 sudo nano /etc/sysctl.conf  
@@ -23,19 +23,12 @@ sudo sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd Floodspark/docker  
 sudo /usr/local/bin/docker-compose up  
-#In a new terminal tab and once Elasticsearch is up*:  
-docker exec -it elk sh -c "/password-setup.sh"
- 
-#Next we configure Logstash authentication  
-#Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over HTTP or HTTPS plus your VM's IP address 
-1. Use the Management > Roles option in Kibana to create a **logstash_writer** role.  
-1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
-1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
-1. Now create a **logstash_internal** user with the password **qE*7Pj43Or** and assign the user the **logstash_writer** role. 
-  
-#More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
-  
-An index in Elastic should be created automatically after the first violation takes place. Until then you may not see any data. 
+#In a new terminal tab once Elasticsearch is up*:  
+sudo docker exec -it elk sh -c "/password-setup.sh"  
+
+Visit the Analyst Dashboard in your web browser on port 80 or 443 and log in as the **elastic** user with password **qE*7Pj43Or**.  
+
+FYI an index in Elastic should be created automatically after the first violation takes place. Until then you may not see any data. 
   
 *Elastic should be up once you see log entries such as:  
 `elk      | waiting for Elasticsearch to be up (13/300)`  
