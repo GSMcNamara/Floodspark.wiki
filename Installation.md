@@ -3,7 +3,9 @@ _e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM_
  
 # Installation: 
 sudo yum install git docker  
- 
+sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose  
+sudo chmod +x /usr/local/bin/docker-compose  
+
 #enable start on boot  
 systemctl enable docker  
 #to start docker  
@@ -16,10 +18,10 @@ vm.max_map_count=262144
 [save change]  
   
 #refresh with the new configuration  
-sysctl -p  
+sudo sysctl -p  
    
 git clone https://github.com/GSMcNamara/Floodspark.git  
-cd docker  
+cd Floodspark/docker  
 docker-compose up  
 #In a new terminal tab and once Elasticsearch is up*:  
 docker exec -it elk sh -c "/password-setup.sh"
