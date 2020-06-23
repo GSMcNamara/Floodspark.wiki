@@ -5,6 +5,8 @@ e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM
  
 [boot VM]  
  
+yum install git  
+ 
 yum install docker  
  
 #enable start on boot  
@@ -12,11 +14,6 @@ systemctl enable docker
 #to start docker  
 systemctl start docker  
   
-#this may take a few minutes  
-docker pull floodspark/elk:v26  
-  
-docker network create -d bridge backend  
- 
 #needed by elastic  
 nano /etc/sysctl.conf  
 #add the following line  
@@ -25,32 +22,13 @@ vm.max_map_count=262144
   
 #refresh with the new configuration  
 sysctl -p  
+   
+docker-compose up  
  
-#ELK takes a while (i.e. minutes) to boot and may cause errors with subsequent p0f and/or filebeat boots if they cannot connect to the ELK ports they need  
-docker run -e ES_CONNECT_RETRY=300 -d --name elk --network=backend floodspark/elk:v26  
+docker exec -it elk sh -c "/password-setup.exp"
  
-docker pull floodspark/p0f:v2   
-cd Floodspark/docker/p0f/
-  
-#replace the -i flag value with your listening interface's name  
-docker run --network=host --name p0f -u root -v $(pwd):/tmp/p0f:z -d floodspark/p0f:v2 /opt/p0f/p0f -i [interface here] -o /tmp/p0f/p0f.log  
- 
-docker pull floodspark/filebeat:v6  
-docker run -d --name=filebeat --network=backend -v [absolute_path_to_p0f_log_dir_from_previous_step]:/tmp/p0f/ floodspark/filebeat:v6 filebeat  
-  
-docker pull floodspark/resty:v37  
-#running below may fail if ELK (upstream) container is not running or fully booted  
-docker run -d --name resty --network=backend -p 80:80 -p 443:443 floodspark/resty:v37  
-  
-docker pull floodspark/redis:v2  
-docker run -d --name redis --network=backend floodspark/redis:v2  
-
-#ELK passwords setup. Remember these passwords!  
-docker exec -it elk /bin/bash  
-/opt/elasticsearch/bin/elasticsearch-setup-passwords interactive
-
 #Next we configure Logstash to use basic authentication  
-#Log into the Kibana Web UI using the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
+#Log into the Kibana Web UI using your browser and the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
 1. Use the the Management > Roles UI in Kibana to create a **logstash_writer** role.  
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
 1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
