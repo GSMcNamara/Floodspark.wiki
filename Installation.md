@@ -148,7 +148,7 @@ docker images
   
 ### ...for Redis
 #run the redis-cli:  
-docker run -it --network backend --rm floodspark/redis:v2 redis-cli -h redis  
+docker exec -it redis redis-cli 
 #list all existing ip addresses in blacklist:  
 KEYS *  
 #delete all ip addresses from blacklist:  
