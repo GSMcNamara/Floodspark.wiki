@@ -1,10 +1,7 @@
-Tested on CentOS 7 VM with ~4CPU 8GB RAM  
-e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM  
+_Tested on CentOS 7 VM with ~4CPU 8GB RAM_  
+_e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM_
  
-# Let's get to it  
- 
-[boot VM]  
- 
+# Installation: 
 yum install git  
 yum install docker  
  
@@ -25,23 +22,24 @@ sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd docker  
 docker-compose up  
-(in a new terminal tab and once Elasticsearch is up:) docker exec -it elk sh -c "/password-setup.exp"
+#In a new terminal tab and once Elasticsearch is up:  
+docker exec -it elk sh -c "/password-setup.exp"
  
-#Next we configure Logstash to use basic authentication  
-#Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over the HTTP or HTTPS port plus & your VM's IP address 
-1. Use the the Management > Roles UI in Kibana to create a **logstash_writer** role.  
+#Next we configure Logstash authentication  
+#Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over HTTP or HTTPS plus your VM's IP address 
+1. Use the Management > Roles option in Kibana to create a **logstash_writer** role.  
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
 1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
-1. Create a **logstash_internal** user with the password **qE*7Pj43Or** and assign the user the **logstash_writer** role. 
+1. Now create a **logstash_internal** user with the password **qE*7Pj43Or** and assign the user the **logstash_writer** role. 
   
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
   
 An index in Elastic should be created automatically after the first violation takes place. Until then you may not see any data. 
   
 
-## Optional steps  
+# Optional steps  
   
-### To enable honeypot mode  
+## To enable honeypot mode  
 cd Floodspark/docker/tanner/snare/  
 modify both references to "floodspark.com" in the Dockerfile to the domain you wish to emulate  
 cd ..  
@@ -70,7 +68,7 @@ exit container
 Hopefully this is soon fixed: https://github.com/dtag-dev-sec/tpotce/issues/517  
   
   
-### To import the demo dashboard  
+## To import the demo dashboard  
 go to http://[your ip address]/app/infra#/logs?_g=()  
 click Change source configuration  
 set Log indices to *  
@@ -79,12 +77,12 @@ Go to /app/kibana#/management/kibana/objects?_g=()
 Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson or https://raw.githubusercontent.com/GSMcNamara/Floodspark/master/demo/export.ndjson. You may need to remove the ".txt" extension from the downloaded file's name.  
 Click Done  
   
-### To create dashboard-only user with only the view permission, e.g. [Floodspark Demo](https://demo.floodspark.com/app/kibana#/dashboard/6fd40100-25b3-11ea-aeb0-2be7c23898e8?_g=(refreshInterval:(pause:!t,value:0),time:(from:now-7d,to:now))&_a=(description:'',filters:!(),fullScreenMode:!t,options:(hidePanelTitles:!f,useMargins:!t),panels:!((embeddableConfig:(),gridData:(h:13,i:'4',w:48,x:0,y:0),id:a130d6a0-2de3-11ea-aeb0-2be7c23898e8,panelIndex:'4',type:visualization,version:'7.3.2'),(embeddableConfig:(),gridData:(h:14,i:'5',w:24,x:24,y:13),id:cfbec950-2e06-11ea-aeb0-2be7c23898e8,panelIndex:'5',type:visualization,version:'7.3.2'),(embeddableConfig:(),gridData:(h:14,i:'6',w:24,x:0,y:13),id:a10660e0-2e07-11ea-aeb0-2be7c23898e8,panelIndex:'6',type:search,version:'7.3.2')),query:(language:kuery,query:''),timeRestore:!f,title:'Demo%20Dashboard',viewMode:view))  
+## To create dashboard-only user with only the view permission, e.g. [Floodspark Demo](https://demo.floodspark.com/app/kibana#/dashboard/6fd40100-25b3-11ea-aeb0-2be7c23898e8?_g=(refreshInterval:(pause:!t,value:0),time:(from:now-7d,to:now))&_a=(description:'',filters:!(),fullScreenMode:!t,options:(hidePanelTitles:!f,useMargins:!t),panels:!((embeddableConfig:(),gridData:(h:13,i:'4',w:48,x:0,y:0),id:a130d6a0-2de3-11ea-aeb0-2be7c23898e8,panelIndex:'4',type:visualization,version:'7.3.2'),(embeddableConfig:(),gridData:(h:14,i:'5',w:24,x:24,y:13),id:cfbec950-2e06-11ea-aeb0-2be7c23898e8,panelIndex:'5',type:visualization,version:'7.3.2'),(embeddableConfig:(),gridData:(h:14,i:'6',w:24,x:0,y:13),id:a10660e0-2e07-11ea-aeb0-2be7c23898e8,panelIndex:'6',type:search,version:'7.3.2')),query:(language:kuery,query:''),timeRestore:!f,title:'Demo%20Dashboard',viewMode:view))  
 Go to Management > Security > Roles. Create a role with name "demo_dashboard_read". Under Index privileges add the underlying indices that you want this user to be able to view through the dashboard. Add read to Privileges.  
 Go to Management > Security > Users > Create user and create the username "dashboard_only", set a password you will remember, and add "kibana_dashboard_only_user" and "demo_dashboard_read" to Roles.  
 User this account to demo your fancy dashboard(s)
 
-### To make the dashboard demo experience really slick  
+## To make the dashboard demo experience really slick  
 #You can have resty/nginx authenticate automatically and load the dashboard URL directly, so it is all that user sees. HOWEVER, the downside is that you cannot log into Kibana using any other account (e.g. elastic) when accessed through the modified resty/nginx instance.  
 docker exec -it resty /bin/bash  
 modify /etc/nginx/conf.d/default.conf #(nano is installed)  
@@ -98,7 +96,7 @@ nginx -t
 #restart nginx if safe  
 nginx -s reload  
   
-### To proxy your real website 
+## To proxy your real website 
 #change the following line in /etc/nginx/conf.d/default.conf of the resty docker container:  
 proxy_pass http://elk:5601/;  
 #update the domain value in this line:  
@@ -106,7 +104,7 @@ proxy_set_header Host [your domain here];
 #reload the config:  
 nginx -s reload  
   
-### To install your own SSL certificate  
+## To install your own SSL certificate  
 #This should not really differ from a standard installation in NGINX  
 #Installation takes place in the resty docker container  
 #Steps might be similar to:  
@@ -124,16 +122,16 @@ save.
 nginx -t  
 nginx -s reload  
   
-### To generate data  
+## To generate data  
 #pause Redis to avoid blacklisting yourself  
 docker stop redis  
 #Wget, cURL, visit in Chrome Incognito mode, and/or Tor browser, etc to generate data  
 #resume redis when you're ready to start blocking people again  
 docker start redis
   
-## Helpful commands  
+# Helpful commands  
   
-### ...for Docker
+## ...for Docker
 #check status of all containers  
 docker ps -a  
  
@@ -146,7 +144,7 @@ docker inspect -f "{{.Name}} {{.Config.Cmd}}" $(docker ps -a -q)
 #list all images  
 docker images  
   
-### ...for Redis
+#____# ...for Redis
 #run the redis-cli:  
 docker exec -it redis redis-cli 
 #list all existing ip addresses in blacklist:  
