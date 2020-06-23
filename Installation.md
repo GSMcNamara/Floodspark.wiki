@@ -22,8 +22,8 @@ sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd docker  
 docker-compose up  
-#In a new terminal tab and once Elasticsearch is up:  
-docker exec -it elk sh -c "/password-setup.exp"
+#In a new terminal tab and once Elasticsearch is up*:  
+docker exec -it elk sh -c "/password-setup.sh"
  
 #Next we configure Logstash authentication  
 #Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over HTTP or HTTPS plus your VM's IP address 
@@ -36,6 +36,9 @@ docker exec -it elk sh -c "/password-setup.exp"
   
 An index in Elastic should be created automatically after the first violation takes place. Until then you may not see any data. 
   
+*Elastic should be up once you see log entries such as:  
+`elk      | waiting for Elasticsearch to be up (13/300)`  
+`elk      | Waiting for Elasticsearch cluster to respond (1/30)`
 
 # Optional steps  
   
