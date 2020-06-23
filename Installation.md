@@ -34,6 +34,8 @@ FYI an index in Elastic should be created automatically after the first violatio
 `elk      | waiting for Elasticsearch to be up (13/300)`  
 `elk      | Waiting for Elasticsearch cluster to respond (1/30)`
 
+***
+
 # Optional steps  
   
 ## To enable honeypot mode  
@@ -138,7 +140,7 @@ docker inspect -f "{{.Name}} {{.Config.Cmd}}" $(docker ps -a -q)
 #list all images  
 docker images  
   
-#____# ...for Redis
+## ...for Redis
 #run the redis-cli:  
 docker exec -it redis redis-cli 
 #list all existing ip addresses in blacklist:  
