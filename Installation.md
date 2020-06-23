@@ -152,4 +152,5 @@ docker exec -it redis redis-cli
 #list all existing ip addresses in blacklist:  
 KEYS *  
 #delete all ip addresses from blacklist:  
-FLUSHALL
+FLUSHALL  
+"quit" to quit
