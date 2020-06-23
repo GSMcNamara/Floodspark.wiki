@@ -22,7 +22,7 @@ sudo sysctl -p
    
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd Floodspark/docker  
-docker-compose up  
+sudo /usr/local/bin/docker-compose up  
 #In a new terminal tab and once Elasticsearch is up*:  
 docker exec -it elk sh -c "/password-setup.sh"
  
