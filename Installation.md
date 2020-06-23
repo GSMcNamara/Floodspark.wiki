@@ -2,8 +2,7 @@ _Tested on CentOS 7 VM with ~4CPU 8GB RAM_
 _e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM_
  
 # Installation: 
-yum install git  
-yum install docker  
+sudo yum install git docker  
  
 #enable start on boot  
 systemctl enable docker  
