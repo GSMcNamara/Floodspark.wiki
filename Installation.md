@@ -6,7 +6,6 @@ e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM
 [boot VM]  
  
 yum install git  
- 
 yum install docker  
  
 #enable start on boot  
@@ -23,8 +22,9 @@ vm.max_map_count=262144
 #refresh with the new configuration  
 sysctl -p  
    
+git clone https://github.com/GSMcNamara/Floodspark.git  
+cd docker  
 docker-compose up  
- 
 docker exec -it elk sh -c "/password-setup.exp"
  
 #Next we configure Logstash to use basic authentication  
@@ -37,15 +37,14 @@ docker exec -it elk sh -c "/password-setup.exp"
   
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
   
-An index should be created automatically after the first violation takes place. 
+An index in Elastic should be created automatically after the first violation takes place. Until then you may not see any data. 
   
 
 ## Optional steps  
   
 ### To enable honeypot mode  
-create/move into a directory you will use for a git repo  
-git clone https://github.com/GSMcNamara/Floodspark.git  
-modify both references to "floodspark.com" in Floodspark/docker/tanner/snare/Dockerfile to the domain you wish to emulate  
+cd Floodspark/docker/tanner/snare/  
+modify both references to "floodspark.com" in the Dockerfile to the domain you wish to emulate  
 cd ..  
 docker-compose build  
 screen  
