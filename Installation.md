@@ -70,7 +70,7 @@ go to http://[your ip address]/app/infra#/logs?_g=()
 click Change source configuration  
 set Log indices to *  
 Click Update Source  
-Go to /app/kibana#/management/kibana/objects?_g=()  
+Go to http://[your ip address]/app/kibana#/management/kibana/objects?_g=()  
 Import the JSON file from https://github.com/GSMcNamara/Floodspark/blob/master/demo/export.ndjson or https://raw.githubusercontent.com/GSMcNamara/Floodspark/master/demo/export.ndjson. You may need to remove the ".txt" extension from the downloaded file's name.  
 Click Done  
   
