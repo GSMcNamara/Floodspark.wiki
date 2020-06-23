@@ -25,7 +25,7 @@ sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd docker  
 docker-compose up  
-docker exec -it elk sh -c "/password-setup.exp"
+(in a new terminal tab:) docker exec -it elk sh -c "/password-setup.exp"
  
 #Next we configure Logstash to use basic authentication  
 #Log into the Kibana Web UI using your browser and the **elastic** user over the HTTP or HTTPS port plus your VM's IP address 
