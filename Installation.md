@@ -33,7 +33,6 @@ docker-compose up
 1. For Cluster privileges, add **manage_index_templates** and **monitor**.  
 1. For Indices' value, use *. For its Privileges value add **write**, **create**, **delete**, and **create_index**. Save.  
 1. Create a **logstash_internal** user and assign it the **logstash_writer** role. You can create users from the Management > Users UI in Kibana.  
-1. Configure Logstash to authenticate as the **logstash_internal** user you just created. Using the password you set, within the ELK docker container (using a command such as "docker exec -it elk /bin/bash" to get a terminal) update the /etc/logstash/conf.d/30-output.conf file's "password => "qE*7Pj43Or"" value.  
   
 #More information on these steps, if needed: https://www.elastic.co/guide/en/logstash/current/ls-security.html#ls-http-auth-basic
   
