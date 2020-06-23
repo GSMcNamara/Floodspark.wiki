@@ -25,7 +25,7 @@ sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd docker  
 docker-compose up  
-(in a new terminal tab:) docker exec -it elk sh -c "/password-setup.exp"
+(in a new terminal tab and once Elasticsearch is up:) docker exec -it elk sh -c "/password-setup.exp"
  
 #Next we configure Logstash to use basic authentication  
 #Log into the Kibana Web UI using your browser and the **elastic** user with password **qE*7Pj43Or** over the HTTP or HTTPS port plus & your VM's IP address 
