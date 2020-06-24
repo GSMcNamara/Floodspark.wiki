@@ -1,5 +1,6 @@
 _Tested on CentOS 7 VM with ~4CPU 8GB RAM_  
-_e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM_
+_e.g.  Linode 4 CPU, 160GB Storage, 8GB RAM_  
+_(PS leaving Docker set to 2GB RAM causes Elasticsearch to die)_
  
 # Installation: 
 sudo yum install git docker  
