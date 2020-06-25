@@ -40,8 +40,8 @@ FYI an index in Elastic should be created automatically after the first violatio
 # Optional steps  
   
 ## To enable honeypot mode  
-cd Floodspark/docker/tanner/snare/  
-modify both references to "example.com" in the Dockerfile to the domain you wish to emulate  
+cd Floodspark/docker/snare/  
+modify the reference to "floodspark.com" in the Dockerfile to the domain you wish to emulate  
 cd ..  
 sudo /usr/local/bin/docker-compose up  
 #in a new terminal tab we will change resty/nginx's routing mode from block to honeypot  
