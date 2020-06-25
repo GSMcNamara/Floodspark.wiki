@@ -24,7 +24,7 @@ sudo sysctl -p
 git clone https://github.com/GSMcNamara/Floodspark.git  
 cd Floodspark/docker  
 sudo /usr/local/bin/docker-compose up  
-#In a new terminal tab once Elasticsearch is up*:  
+#In a new terminal tab/screen once Elasticsearch is up*:  
 sudo docker exec -it elk sh -c "/password-setup.sh"  
 
 Visit the Analyst Dashboard in your web browser on port 80 or 443 and log in as the **elastic** user with password **qE*7Pj43Or**.  
