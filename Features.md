@@ -3,8 +3,8 @@ Right now Floodspark Counterespionage Firewall (CEF) can...
 ## Detect
 * Tor browser, with minor delay
 * Chrome Incognito, with minor delay, over HTTPS
-* Firefox Private Browsing
-* Chrome-Selenium in its default configuration
+* Firefox Private Browsing, with minor delay
+* Chrome-Selenium in its default configuration, with minor delay
 * cURL in its default configuration
 * Wget in its default configuration
 * Fake Googlebot
